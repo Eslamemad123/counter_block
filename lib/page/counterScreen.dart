@@ -1,5 +1,6 @@
-import 'package:counter_block_statemange/cubit/counterCubit.dart';
-import 'package:counter_block_statemange/cubit/counterState.dart';
+import 'package:counter_block_statemange/bloc/counterBloc.dart';
+import 'package:counter_block_statemange/bloc/counterEvents.dart';
+import 'package:counter_block_statemange/bloc/counterState.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -9,39 +10,42 @@ class Counter_Screen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => CounterCubit(),
+      create: (context) => CounterBloc(),
       child: Scaffold(
         backgroundColor: Colors.white,
-        body: BlocConsumer<CounterCubit, CounterState>(
+        body: BlocConsumer<CounterBloc, CounterBlocState>(
           listener: (context, state) {
-            if (state is CounterUpdate){
-              showModalBottomSheet(context: context, builder: (context){
-                return Container(
-              height: 600,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(30),
-                  topRight: Radius.circular(30),
-                ),
-              ),
-                
-              child:Text('bvcxds'));
-              });
-              
+            if (state is CounterBlocUpdate) {
+              showModalBottomSheet(
+                context: context,
+                builder: (context) {
+                  return Container(
+                    height: 600,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.only(
+                        topLeft: Radius.circular(30),
+                        topRight: Radius.circular(30),
+                      ),
+                    ),
+
+                    child: Text('bvcxds'),
+                  );
+                },
+              );
             }
           },
           builder: (context, state) {
-            var cubit = context.read<CounterCubit>();
+            var bloc = context.read<CounterBloc>();
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                state is CounterLoading
+                state is CounterBlocLoading
                     ? Center(child: CircularProgressIndicator())
                     : Center(
                       child: Text(
-                        cubit.counter.toString(),
+                        bloc.counter.toString(),
                         style: TextStyle(fontSize: 40),
                       ),
                     ),
@@ -53,7 +57,7 @@ class Counter_Screen extends StatelessWidget {
                     FloatingActionButton(
                       elevation: 0,
                       onPressed: () {
-                        if (cubit.counter > 0) cubit.rempve();
+                        if (bloc.counter > 0) bloc.add(Decrements());
                       },
                       child: const Icon(Icons.remove),
                     ),
@@ -61,7 +65,7 @@ class Counter_Screen extends StatelessWidget {
                     FloatingActionButton(
                       elevation: 0,
                       onPressed: () {
-                        cubit.add();
+                        bloc.add(Increments());
                       },
                       child: const Icon(Icons.add),
                     ),
