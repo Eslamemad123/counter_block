@@ -12,7 +12,26 @@ class Counter_Screen extends StatelessWidget {
       create: (context) => CounterCubit(),
       child: Scaffold(
         backgroundColor: Colors.white,
-        body: BlocBuilder<CounterCubit, CounterState>(
+        body: BlocConsumer<CounterCubit, CounterState>(
+          listener: (context, state) {
+            if (state is CounterUpdate){
+              showModalBottomSheet(context: context, builder: (context){
+                return Container(
+              height: 600,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(30),
+                  topRight: Radius.circular(30),
+                ),
+              ),
+                
+              child:Text('bvcxds'));
+              });
+              
+            }
+          },
           builder: (context, state) {
             var cubit = context.read<CounterCubit>();
             return Column(
